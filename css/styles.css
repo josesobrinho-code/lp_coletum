@@ -281,6 +281,116 @@ h3,
   margin-top: var(--sp-48);
 }
 
+/* ---------- Formulário de qualificação ---------- */
+html:has(.qualification-dialog[open]) {
+  overflow: hidden;
+}
+
+.qualification-dialog {
+  width: min(calc(100% - 2rem), 32rem);
+  max-height: calc(100% - 2rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  overscroll-behavior: contain;
+}
+
+.qualification-dialog::backdrop {
+  background: rgb(13 27 36 / 0.75);
+}
+
+.qualification-mark {
+  margin-bottom: var(--sp-12);
+}
+
+.qualification-dialog h2 {
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+.qualification-dialog h2:focus {
+  outline: none;
+}
+
+#qualification-description {
+  margin-top: var(--sp-8);
+  color: var(--ink-soft);
+}
+
+.qualification-form {
+  margin-top: var(--sp-24);
+}
+
+.qualification-form fieldset {
+  display: grid;
+  gap: var(--sp-12);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.qualification-field {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.qualification-field label {
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+.qualification-field :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: var(--sp-8) var(--sp-12);
+  border: 1px solid var(--navy-400);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--gray-100);
+  font: inherit;
+}
+
+.qualification-dialog :is(input, select, button, a):focus-visible {
+  outline: 2px solid var(--green-900);
+  outline-offset: 2px;
+}
+
+.qualification-form button {
+  margin-top: var(--sp-20);
+}
+
+.qualification-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.qualification-error:not(:empty) {
+  margin-top: var(--sp-12);
+  color: #8f2b21;
+  font-size: var(--fs-14);
+}
+
+.qualification-privacy {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: var(--fs-14);
+}
+
+.qualification-privacy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--sp-8);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: relative;

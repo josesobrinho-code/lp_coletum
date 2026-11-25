@@ -20,13 +20,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><link href="https://fonts.googleapis.com/css2?family=K2D:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet" /></noscript>
 <link rel="preload" as="image" href="assets/video/hero-poster.webp" media="(min-width: 768px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/video/hero-mobile-poster.webp" media="(max-width: 767px)" fetchpriority="high" />
-<link rel="stylesheet" href="css/styles.css?v=23" />
+<link rel="stylesheet" href="css/styles.css?v=24" />
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSVFRBQ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<dialog class="qualification-dialog" id="qualification-dialog" aria-labelledby="qualification-title" aria-describedby="qualification-description" closedby="none">
+  <img class="qualification-mark" src="assets/simbolo%20logo.svg" alt="Coletum" width="34" height="26" />
+  <h2 id="qualification-title" tabindex="-1" autofocus>Antes de continuar</h2>
+  <p id="qualification-description">Preencha seus dados para acessar a página do Coletum.</p>
+
+  <form class="qualification-form" action="/api/qualificacao" method="post">
+    <fieldset data-clarity-mask="true">
+      <div class="qualification-field">
+        <label for="qualification-name">Nome</label>
+        <input id="qualification-name" name="name" autocomplete="name" maxlength="120" pattern=".*\S.*" required />
+      </div>
+      <div class="qualification-field">
+        <label for="qualification-email">E-mail</label>
+        <input id="qualification-email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required />
+      </div>
+      <div class="qualification-field">
+        <label for="qualification-area">Em qual área você trabalha?</label>
+        <select id="qualification-area" name="area" required>
+          <option value="" disabled selected>Selecione sua área</option>
+          <option value="agro">Agro ou extensão rural</option>
+          <option value="meio-ambiente">Meio ambiente, licenciamento e arqueologia</option>
+          <option value="inspecao">Inspeção, manutenção e segurança do trabalho</option>
+          <option value="pesquisa">Pesquisa de opinião ou social</option>
+          <option value="obras">Obras e infraestrutura</option>
+          <option value="setor-publico">Prefeitura ou órgão público</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <p class="qualification-error" role="alert"></p>
+    <button class="btn btn-primary btn-block" type="submit">Continuar</button>
+    <p class="qualification-privacy"><a href="https://coletum.com/pt_BR/policies/privacy-policy" target="_blank" rel="noopener">Política de Privacidade</a></p>
+  </form>
+</dialog>
+<script src="js/qualification.js" defer></script>
 
 <header class="site-header">
   <div class="header-topbar">
