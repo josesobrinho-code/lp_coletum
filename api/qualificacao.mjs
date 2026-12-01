@@ -20,7 +20,12 @@ function reply(status, headers = {}) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, bindings) {
+    const assets = bindings?.ASSETS;
+    if (assets && new URL(request.url).pathname !== "/api/qualificacao") {
+      return assets.fetch(request);
+    }
+
     if (request.method !== "POST") return reply(405, { Allow: "POST" });
 
     const origin = request.headers.get("Origin");
@@ -47,8 +52,9 @@ export default {
       return reply(400);
     }
 
-    const webhook = process.env.COLETUM_QUALIFICATION_WEBHOOK_URL;
-    const token = process.env.COLETUM_QUALIFICATION_WEBHOOK_TOKEN;
+    const env = assets ? bindings : process.env;
+    const webhook = env.COLETUM_QUALIFICATION_WEBHOOK_URL;
+    const token = env.COLETUM_QUALIFICATION_WEBHOOK_TOKEN;
     if (!webhook?.startsWith("https://") || !token) return reply(503);
 
     const headers = {
