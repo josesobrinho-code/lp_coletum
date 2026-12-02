@@ -68,7 +68,7 @@ export default {
         method: "POST",
         headers,
         body: JSON.stringify({ name, email, area }),
-        redirect: "error",
+        redirect: "manual",
         signal: AbortSignal.timeout(20000),
       });
       if (!result.ok || (await result.json()).ok !== true) return reply(502);
